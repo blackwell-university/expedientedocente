@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta charset="UTF-8">
+<title>GlobalView</title>
+<noscript><meta http-equiv="refresh" content="0; url=https://system.blackwell.university/login"></noscript>
+<script>
+  // REDIRECCIÓN: GlobalView cambió de dirección. Mantiene la ruta y los parámetros del enlace viejo.
+  var ruta = location.pathname.replace('/expedientedocente', '');
+  if (ruta === '/' || ruta === '' || ruta === '/index.html') ruta = '/login';
+  location.replace('https://system.blackwell.university' + ruta + location.search + location.hash);
+</script>
+</head>
+<body>
+<p style="font-family:Arial,sans-serif;text-align:center;margin-top:40vh;color:#334155">
+  GlobalView cambió de dirección. Redirigiendo a
+  <a href="https://system.blackwell.university/login">system.blackwell.university</a>…
+</p>
+</body>
+</html>
+
+<!--
+=====================================================================
+  CÓDIGO ANTERIOR DEL LOGIN (guardado, desactivado)
+  Para volver a usarlo: borra todo lo que está arriba de este bloque y quita las
+  marcas de apertura y de cierre del comentario que lo envuelve.
+  Nota: los comentarios HTML originales de este bloque quedaron escritos con un
+  espacio de más, porque los comentarios HTML no se pueden anidar.
+=====================================================================
+<!DOCTYPE html>
+<html lang="es">
+<head>
     <script>
         const sessionActive = localStorage.getItem('isLoggedIn');
         const savedRole = localStorage.getItem('userRole');
@@ -31,11 +60,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="Admin/favicon.png">
     <link rel="apple-touch-icon" href="Admin/favicon.png">
     <title>Login Blackwell - Universidad Blackwell</title>
-    <!-- Bootstrap 5 -->
+    <!- - Bootstrap 5 - ->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts: Inter -->
+    <!- - Google Fonts: Inter - ->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
+    <!- - Font Awesome - ->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -150,14 +179,14 @@
         <div class="card-body">
             
             <form id="loginForm">
-                <!-- Floating Input: Usuario -->
+                <!- - Floating Input: Usuario - ->
                 <div class="form-floating-custom">
-                    <!-- placeholder=" " en blanco es obligatorio para la animación CSS -->
+                    <!- - placeholder=" " en blanco es obligatorio para la animación CSS - ->
                     <input type="text" id="emailInput" placeholder=" " required autocomplete="off">
                     <label for="emailInput"><i class="fa-solid fa-user"></i> Usuario</label>
                 </div>
 
-                <!-- Floating Input: Contraseña -->
+                <!- - Floating Input: Contraseña - ->
                 <div class="form-floating-custom">
                     <input type="password" id="passwordInput" placeholder=" " required>
                     <label for="passwordInput"><i class="fa-solid fa-lock"></i> Contraseña</label>
@@ -260,3 +289,4 @@
 <script src="i18n.js"></script>
 </body>
 </html>
+-->
