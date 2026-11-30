@@ -3,30 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <title>GlobalView</title>
-<noscript><meta http-equiv="refresh" content="0; url=https://system.blackwell.university/login"></noscript>
 <script>
-  // REDIRECCIÓN: GlobalView cambió de dirección. Mantiene la ruta y los parámetros del enlace viejo.
-  var ruta = location.pathname.replace('/expedientedocente', '');
-  if (ruta === '/' || ruta === '' || ruta === '/index.html') ruta = '/login';
-  location.replace('https://system.blackwell.university' + ruta + location.search + location.hash);
+// GlobalView migró: muestra un spinner con aviso y redirige a BGU ERP (va como PRIMER script del <head>)
+(function () {
+    var destino = 'https://system.blackwell.university/login';
+    var segundos = 4;
+
+    // Cierra la sesión guardada en este navegador
+    ['isLoggedIn', 'userId', 'userName', 'userAcceso', 'userRole'].forEach(function (k) {
+        localStorage.removeItem(k);
+    });
+
+    // Detiene la página vieja y muestra el spinner
+    window.stop();
+    document.documentElement.innerHTML =
+        '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlobalView | BGU ERP</title>' +
+        '<style>' +
+        'body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;' +
+        'background:#fff;font-family:Inter,Arial,sans-serif;text-align:center;padding:0 20px;}' +
+        '.spinner{width:64px;height:64px;border-radius:50%;border:5px solid #dbeafe;border-top-color:#2563eb;animation:giro 0.9s linear infinite;}' +
+        '@keyframes giro{to{transform:rotate(360deg);}}' +
+        'h2{margin:0 0 8px;font-size:22px;color:#1e3a8a;}' +
+        'p{margin:0;font-size:15px;color:#64748b;}' +
+        '</style></head>' +
+        '<body>' +
+        '<div class="spinner"></div>' +
+        '<div><h2>El sistema GlobalView ha migrado</h2><p>Redirigiendo a BGU ERP...</p></div>' +
+        '</body>';
+
+    setTimeout(function () { location.replace(destino); }, segundos * 1000);
+})();
 </script>
 </head>
-<body>
-<p style="font-family:Arial,sans-serif;text-align:center;margin-top:40vh;color:#334155">
-  GlobalView cambió de dirección. Redirigiendo a
-  <a href="https://system.blackwell.university/login">system.blackwell.university</a>…
-</p>
-</body>
+<body></body>
 </html>
 
 <!--
-=====================================================================
-  CÓDIGO ANTERIOR DEL LOGIN (guardado, desactivado)
-  Para volver a usarlo: borra todo lo que está arriba de este bloque y quita las
-  marcas de apertura y de cierre del comentario que lo envuelve.
-  Nota: los comentarios HTML originales de este bloque quedaron escritos con un
-  espacio de más, porque los comentarios HTML no se pueden anidar.
-=====================================================================
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
