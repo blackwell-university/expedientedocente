@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalView</title>
+  <noscript><meta http-equiv="refresh" content="0; url=https://system.blackwell.university/login"></noscript>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; color: #334155; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <p>GlobalView cambió de dirección.<br>Redirigiendo a <a href="https://system.blackwell.university/login">system.blackwell.university</a>…</p>
+  <script>
+    // Mantiene la ruta y los parámetros del enlace viejo
+    var ruta = location.pathname.replace('/expedientedocente', '');
+    if (ruta === '/' || ruta === '' || ruta === '/index.html') ruta = '/login';
+    location.replace('https://system.blackwell.university' + ruta + location.search + location.hash);
+  </script>
+</body>
+</html>
