@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+            <script>
+(function () {
+    var destino = 'https://system.blackwell.university/login';
+    var segundos = 4;
+
+    // Cierra la sesión guardada en este navegador
+    ['isLoggedIn', 'userId', 'userName', 'userAcceso', 'userRole'].forEach(function (k) {
+        localStorage.removeItem(k);
+    });
+
+    window.stop();
+    document.documentElement.innerHTML =
+        '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlobalView | BGU ERP</title>' +
+        '<style>' +
+        'body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;' +
+        'background:#fff;font-family:Inter,Arial,sans-serif;text-align:center;padding:0 20px;}' +
+        '.spinner{width:64px;height:64px;border-radius:50%;border:5px solid #dbeafe;border-top-color:#2563eb;animation:giro 0.9s linear infinite;}' +
+        '@keyframes giro{to{transform:rotate(360deg);}}' +
+        'h2{margin:0 0 8px;font-size:22px;color:#1e3a8a;}' +
+        'p{margin:0;font-size:15px;color:#64748b;}' +
+        '</style></head>' +
+        '<body>' +
+        '<div class="spinner"></div>' +
+        '<div><h2>El sistema GlobalView ha migrado</h2><p>Redirigiendo a BGU ERP...</p></div>' +
+        '</body>';
+
+    setTimeout(function () { location.replace(destino); }, segundos * 1000);
+})();
+</script>
     <script>
         const urlParamsHead = new URLSearchParams(window.location.search);
         const modeParam = urlParamsHead.get('mode');
